@@ -22,7 +22,7 @@ if __name__ == "__main__":
     print("Поиск минимума функции методом пассивного поиска")
     print(f"Минимальное значение х = {x_opt}")
     print(f"Значение функции f(x) = {f_min}")
-    print(f"Количество шагов N = {N}"\n)
+    print(f"Количество шагов N = {N}\n")
 
-    plot_function(f=task_function
-        a=a, b=b, x_opt=x_opt, f_min=f_min)
+    plot_function(f=task_function,
+        a=a, b=b, x_opt=x_opt, f_min=f_min, title="Пассивный поиск")

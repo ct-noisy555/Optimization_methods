@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+
+# Редакторы
+.vscode/
+.idea/
+
+# ОС
+.DS_Store
+
+# Результаты прогонов (пока не решил, что коммитить)
+reports/
+*.json
+*.csv
