@@ -1,6 +1,6 @@
 import argparse
 from src.optim.functions import task_function
-from src.optim.methods.passive_research import minimize as passive_research
+from src.optim.methods import METHODS
 from src.optim.visualization import plot_function 
 
 if __name__ == "__main__":
@@ -17,12 +17,9 @@ if __name__ == "__main__":
 
     print(f"Отрезок [{a},{b}] с точностью {eps}")
 
-    x_opt, f_min, N = passive_research(task_function, a, b, eps)
+    for method_name, method_func in METHODS.items():
+        print(f"Метод: {method_name}")
+        x_opt, f_min, N = method_func(task_function, a, b, eps)
+        print(f"Оптимальная точка: {x_opt}, значение функции: {f_min}, количество шагов: {N}")
 
-    print("Поиск минимума функции методом пассивного поиска")
-    print(f"Минимальное значение х = {x_opt}")
-    print(f"Значение функции f(x) = {f_min}")
-    print(f"Количество шагов N = {N}\n")
-
-    plot_function(f=task_function,
-        a=a, b=b, x_opt=x_opt, f_min=f_min, title="Пассивный поиск")
+        plot_function(f=task_function, a=a, b=b, x_opt=x_opt, f_min=f_min, title=method_name)
