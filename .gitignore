@@ -13,6 +13,7 @@ env/
 # Редакторы
 .vscode/
 .idea/
+.ipynb_checkpoints/
 
 # ОС
 .DS_Store
