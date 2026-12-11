@@ -14,3 +14,8 @@ FUNCTIONS_DICT = {
     and obj.__module__ == __name__
     and not name.startswith("__")
 }
+
+BOUNDS_DICT = {
+    "exponential": (-2.0, 0.0),
+    "quadro": (0.0, 1.0)
+}

@@ -1,27 +1,33 @@
 import argparse
-from src.optim.functions import FUNCTIONS_DICT  
+from src.optim.functions import FUNCTIONS_DICT
+from src.optim.functions import BOUNDS_DICT 
 from src.optim.methods import METHODS
 from src.optim.visualization import plot_function 
 
 if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="function minimum research")
-    parser.add_argument("--a", type=float, help="левая часть отрезка")
-    parser.add_argument("--b", type=float, help="правая часть отрезка")
+    parser.add_argument("--bounds", type=float, help="отрезок")
+    parser.add_argument("--a", type=float, default=-2.0, help="левая часть отрезка")
+    parser.add_argument("--b", type=float, default=0, help="правая часть отрезка")
     parser.add_argument("--eps", type=float, help="Точность")
 
     args = parser.parse_args()
-    a = args.a
-    b = args.b
     eps = args.eps
-
-    print(f"Отрезок [{a},{b}] с точностью {eps}")
 
     for func_name, func in FUNCTIONS_DICT.items():
         print(f"\nАнализ функции {func_name}")
         
         N_summary = {}
         vis_points = []
+
+        a, b = BOUNDS_DICT.get(func_name, (args.a, args.b))
+
+        if args.bounds:
+            a_user, b_user = map(float, args.bounds.split(','))
+            a, b = a_user, b_user
+
+        print(f"Отрезок [{a},{b}] с точностью {eps}")
 
         for method_name, method_func in METHODS.items():
             print(f"\nМетод: {method_name}")
