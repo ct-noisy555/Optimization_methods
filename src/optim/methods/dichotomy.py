@@ -1,5 +1,3 @@
-import math
-
 def minimize(f, a, b, epsilon=0.05, delta=None):
     
     if delta is None:
