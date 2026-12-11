@@ -14,8 +14,11 @@ if __name__ == "__main__":
     a = args.a
     b = args.b
     eps = args.eps
-    N_summary = {}
 
+    N_summary = {}
+    vis_points = [
+
+    ]
     print(f"Отрезок [{a},{b}] с точностью {eps}")
 
     for method_name, method_func in METHODS.items():
@@ -23,9 +26,10 @@ if __name__ == "__main__":
         x_opt, f_min, N = method_func(task_function, a, b, eps)
         print(f"Оптимальная точка: {x_opt}, значение функции: {f_min}, количество шагов: {N}")
         N_summary[method_name] = N
-
-        plot_function(f=task_function, a=a, b=b, x_opt=x_opt, f_min=f_min, title=method_name)
+        vis_points.append((method_name, x_opt, f_min))
 
     print("======Сравнительная статистика=======")
     for method_name, steps in sorted(N_summary.items(), key=lambda item: item[1]):
         print(f"Метод {method_name} завершил работу за {steps}")
+
+    plot_function(f=task_function, a=a, b=b, results=vis_points, title="Минимум функции")
